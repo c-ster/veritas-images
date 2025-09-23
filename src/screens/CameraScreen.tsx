@@ -6,9 +6,9 @@ import {
   StyleSheet,
   Dimensions,
   Animated,
-  Haptics,
   Alert,
 } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { Camera, CameraType } from 'expo-camera';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,7 +26,7 @@ import { VerificationProgress } from '../components/VerificationProgress';
 const { width, height } = Dimensions.get('window');
 
 export default function CameraScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const cameraRef = useRef<Camera>(null);
   
   // State
