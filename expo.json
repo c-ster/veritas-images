@@ -1,0 +1,113 @@
+{
+  "expo": {
+    "name": "Veritas Images",
+    "slug": "veritas-images",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.veritasimages.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Veritas needs camera access to capture and authenticate media with cryptographic proof",
+        "NSPhotoLibraryUsageDescription": "Veritas needs photo library access to save verified media with blockchain notarization",
+        "NSLocationWhenInUseUsageDescription": "Veritas uses location for media authentication. Only general region is stored for privacy protection.",
+        "NSFaceIDUsageDescription": "Veritas uses Face ID for secure cryptographic key access and biometric recovery",
+        "NSMicrophoneUsageDescription": "Veritas may need microphone access for video capture with audio verification"
+      },
+      "associatedDomains": [
+        "applinks:veritas-images.com",
+        "applinks:verify.veritas-images.com"
+      ]
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      },
+      "package": "com.veritasimages.app",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "RECORD_AUDIO",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "veritas-images.com"
+            },
+            {
+              "scheme": "https",
+              "host": "verify.veritas-images.com"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Veritas to access your camera for cryptographic media authentication"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Veritas to save verified media to your photo library",
+          "savePhotosPermission": "Allow Veritas to save cryptographically verified photos",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Veritas uses location for media authentication. Only general region is stored for privacy protection."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Use Face ID for secure access to your cryptographic keys"
+        }
+      ]
+    ],
+    "scheme": "veritas-images",
+    "extra": {
+      "eas": {
+        "projectId": "veritas-images-2024"
+      }
+    },
+    "owner": "c-ster"
+  }
+}
