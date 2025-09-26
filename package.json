@@ -20,6 +20,10 @@
     "security:deps": "npm audit && npm audit fix",
     "security:check": "npm run security:deps && npm run security:audit",
     "precommit:security": "npm run security:check",
+    "device:test": "node scripts/device-test.js",
+    "device:test:ios": "node scripts/device-test.js --platform=ios",
+    "device:test:android": "node scripts/device-test.js --platform=android",
+    "device:test:full": "node scripts/device-test.js --report",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\""
   },
   "keywords": [
