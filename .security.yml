@@ -1,0 +1,406 @@
+# Veritas Images Security Configuration
+# This file defines security policies, scanning rules, and audit configurations
+
+security:
+  version: "1.0"
+  
+  # Security scanning configuration
+  scanning:
+    # Static analysis tools
+    static_analysis:
+      enabled: true
+      tools:
+        - semgrep
+        - eslint-security
+        - bandit
+      
+      # Custom rules for Veritas-specific security checks
+      custom_rules:
+        - name: "crypto-implementation"
+          pattern: "crypto\\."
+          severity: "high"
+          message: "Review cryptographic implementation for security"
+        
+        - name: "key-storage"
+          pattern: "(SecureStore|Keychain)"
+          severity: "critical"
+          message: "Verify secure key storage implementation"
+        
+        - name: "random-generation"
+          pattern: "Math\\.random\\(\\)"
+          severity: "high"
+          message: "Use cryptographically secure random generation"
+        
+        - name: "hardcoded-secrets"
+          pattern: "(password|secret|key)\\s*=\\s*['\"][^'\"]+['\"]"
+          severity: "critical"
+          message: "Potential hardcoded secret detected"
+    
+    # Dynamic analysis configuration
+    dynamic_analysis:
+      enabled: true
+      tools:
+        - jest-security
+        - npm-audit
+      
+      # Fuzzing configuration
+      fuzzing:
+        enabled: true
+        targets:
+          - "src/services/SecurityService.ts"
+          - "src/services/BlockchainService.ts"
+          - "src/services/C2PAService.ts"
+    
+    # Dependency scanning
+    dependency_scanning:
+      enabled: true
+      tools:
+        - npm-audit
+        - snyk
+        - retire.js
+      
+      # Vulnerability thresholds
+      thresholds:
+        critical: 0
+        high: 2
+        medium: 10
+        low: 50
+  
+  # Security policies
+  policies:
+    # Cryptographic policies
+    cryptography:
+      # Allowed algorithms
+      allowed_algorithms:
+        symmetric:
+          - "AES-256-GCM"
+          - "ChaCha20-Poly1305"
+        asymmetric:
+          - "ECDSA-P384"
+          - "Ed25519"
+        hashing:
+          - "SHA-256"
+          - "SHA-384"
+          - "SHA-512"
+          - "BLAKE2b"
+      
+      # Forbidden algorithms
+      forbidden_algorithms:
+        - "MD5"
+        - "SHA-1"
+        - "DES"
+        - "3DES"
+        - "RC4"
+        - "RSA-1024"
+      
+      # Key management requirements
+      key_management:
+        minimum_key_size:
+          rsa: 2048
+          ecdsa: 256
+          aes: 256
+        
+        storage_requirements:
+          - "hardware_backed"
+          - "biometric_protected"
+          - "non_extractable"
+        
+        rotation_policy:
+          signing_keys: "90_days"
+          encryption_keys: "365_days"
+          session_keys: "24_hours"
+    
+    # Authentication policies
+    authentication:
+      # Required authentication factors
+      required_factors:
+        - "biometric"
+        - "device_binding"
+      
+      # Session management
+      session_management:
+        timeout: "15_minutes"
+        max_concurrent: 1
+        secure_cookies: true
+      
+      # Password policies (if applicable)
+      password_policy:
+        min_length: 12
+        require_special_chars: true
+        require_numbers: true
+        require_uppercase: true
+        require_lowercase: true
+    
+    # Network security policies
+    network:
+      # TLS requirements
+      tls:
+        minimum_version: "1.3"
+        cipher_suites:
+          - "TLS_AES_256_GCM_SHA384"
+          - "TLS_CHACHA20_POLY1305_SHA256"
+        
+        certificate_validation:
+          - "hostname_verification"
+          - "certificate_pinning"
+          - "ocsp_stapling"
+      
+      # API security
+      api_security:
+        rate_limiting: true
+        input_validation: true
+        output_encoding: true
+        cors_policy: "strict"
+    
+    # Data protection policies
+    data_protection:
+      # Encryption at rest
+      encryption_at_rest:
+        enabled: true
+        algorithm: "AES-256-GCM"
+        key_derivation: "PBKDF2"
+      
+      # Data classification
+      data_classification:
+        public:
+          - "app_version"
+          - "supported_features"
+        
+        internal:
+          - "usage_statistics"
+          - "error_logs"
+        
+        confidential:
+          - "user_preferences"
+          - "verification_history"
+        
+        restricted:
+          - "private_keys"
+          - "biometric_data"
+          - "location_data"
+      
+      # Data retention
+      retention_policy:
+        verification_records: "7_years"
+        user_data: "2_years"
+        logs: "90_days"
+        temporary_files: "24_hours"
+      
+      # Secure deletion
+      secure_deletion:
+        enabled: true
+        method: "cryptographic_erasure"
+        verification: true
+
+  # Compliance requirements
+  compliance:
+    # Standards compliance
+    standards:
+      - "NIST_SP_800-57"  # Key Management
+      - "FIPS_140-2"      # Cryptographic Modules
+      - "OWASP_MASVS"     # Mobile Application Security
+      - "ISO_27001"       # Information Security Management
+    
+    # Regulatory compliance
+    regulations:
+      - "GDPR"            # European data protection
+      - "CCPA"            # California privacy
+      - "HIPAA"           # Healthcare (for medical journalism)
+      - "SOX"             # Financial reporting (for financial journalism)
+    
+    # Industry-specific requirements
+    industry:
+      journalism:
+        - "shield_law_compliance"
+        - "source_protection"
+        - "evidence_preservation"
+      
+      legal:
+        - "chain_of_custody"
+        - "evidence_admissibility"
+        - "expert_testimony_support"
+      
+      human_rights:
+        - "activist_anonymity"
+        - "surveillance_resistance"
+        - "censorship_resistance"
+
+  # Incident response
+  incident_response:
+    # Severity classification
+    severity_levels:
+      critical:
+        - "private_key_compromise"
+        - "mass_data_breach"
+        - "authentication_bypass"
+      
+      high:
+        - "individual_account_compromise"
+        - "vulnerability_exploitation"
+        - "service_disruption"
+      
+      medium:
+        - "suspicious_activity"
+        - "configuration_error"
+        - "performance_degradation"
+      
+      low:
+        - "minor_bug"
+        - "user_error"
+        - "cosmetic_issue"
+    
+    # Response procedures
+    response_procedures:
+      detection:
+        automated_monitoring: true
+        user_reporting: true
+        third_party_disclosure: true
+      
+      containment:
+        immediate_actions:
+          - "isolate_affected_systems"
+          - "preserve_evidence"
+          - "notify_stakeholders"
+        
+        short_term_actions:
+          - "implement_workarounds"
+          - "patch_vulnerabilities"
+          - "monitor_for_recurrence"
+      
+      recovery:
+        - "restore_from_backups"
+        - "verify_system_integrity"
+        - "resume_normal_operations"
+      
+      lessons_learned:
+        - "conduct_post_incident_review"
+        - "update_security_controls"
+        - "improve_detection_capabilities"
+
+  # Security testing
+  testing:
+    # Test types
+    test_types:
+      - "unit_security_tests"
+      - "integration_security_tests"
+      - "penetration_testing"
+      - "vulnerability_assessment"
+      - "code_review"
+    
+    # Testing frequency
+    frequency:
+      automated_tests: "every_commit"
+      security_scans: "daily"
+      penetration_tests: "quarterly"
+      code_reviews: "every_pr"
+    
+    # Test environments
+    environments:
+      - "development"
+      - "staging"
+      - "production"
+    
+    # Success criteria
+    success_criteria:
+      vulnerability_count:
+        critical: 0
+        high: 0
+        medium: 5
+        low: 20
+      
+      test_coverage:
+        security_tests: 80
+        code_coverage: 85
+      
+      performance:
+        security_overhead: "< 10%"
+        encryption_latency: "< 100ms"
+
+  # Security monitoring
+  monitoring:
+    # Metrics to track
+    metrics:
+      - "authentication_failures"
+      - "suspicious_activity"
+      - "vulnerability_count"
+      - "security_test_results"
+      - "incident_count"
+    
+    # Alerting thresholds
+    alerts:
+      authentication_failures:
+        threshold: 5
+        window: "5_minutes"
+        action: "temporary_lockout"
+      
+      suspicious_activity:
+        threshold: 3
+        window: "1_hour"
+        action: "security_review"
+      
+      critical_vulnerabilities:
+        threshold: 1
+        window: "immediate"
+        action: "emergency_response"
+    
+    # Logging requirements
+    logging:
+      security_events: true
+      audit_trail: true
+      retention_period: "2_years"
+      log_integrity: true
+
+  # Security training
+  training:
+    # Required training topics
+    topics:
+      - "secure_coding_practices"
+      - "cryptographic_implementation"
+      - "threat_modeling"
+      - "incident_response"
+      - "privacy_protection"
+    
+    # Training frequency
+    frequency:
+      developers: "quarterly"
+      security_team: "monthly"
+      all_staff: "annually"
+    
+    # Certification requirements
+    certifications:
+      - "CISSP"
+      - "OSCP"
+      - "GWEB"
+      - "CISSP"
+
+# Audit configuration
+audit:
+  # Audit schedule
+  schedule:
+    internal_audit: "monthly"
+    external_audit: "annually"
+    penetration_test: "quarterly"
+  
+  # Audit scope
+  scope:
+    - "cryptographic_implementation"
+    - "key_management"
+    - "authentication_mechanisms"
+    - "network_security"
+    - "data_protection"
+    - "business_logic"
+  
+  # Audit deliverables
+  deliverables:
+    - "executive_summary"
+    - "technical_findings"
+    - "risk_assessment"
+    - "remediation_plan"
+    - "compliance_report"
+  
+  # Remediation timeline
+  remediation:
+    critical: "24_hours"
+    high: "7_days"
+    medium: "30_days"
+    low: "90_days"
